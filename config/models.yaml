@@ -1,0 +1,154 @@
+# Face Recognition Models Configuration for iOS Deployment Evaluation
+
+# All Face Recognition Models
+models:
+  buffalo_l:
+    name: "Buffalo_L"
+    type: "insightface"
+    model_name: "buffalo_l"
+    embedding_dim: 512
+    input_size: [112, 112]
+    preprocessing:
+      mean: [127.5, 127.5, 127.5]
+      std: [128.0, 128.0, 128.0]
+      input_format: "RGB"
+      normalization: "minmax"  # [-1, 1] range
+
+  buffalo_s:
+    name: "Buffalo_S (MobileFaceNet)"
+    type: "insightface"
+    model_name: "buffalo_s"
+    embedding_dim: 512
+    input_size: [112, 112]
+    preprocessing:
+      mean: [127.5, 127.5, 127.5]
+      std: [128.0, 128.0, 128.0]
+      input_format: "RGB"
+      normalization: "minmax"  # [-1, 1] range
+
+  buffalo_m:
+    name: "Buffalo_M (ArcFace ResNet50)"
+    type: "insightface"   # switched to insightface implementation
+    model_name: "buffalo_m"  # Attempts specific ArcFace R50, falls back to buffalo_m
+    embedding_dim: 512
+    input_size: [112, 112]
+    preprocessing:
+      mean: [127.5, 127.5, 127.5]
+      std: [128.0, 128.0, 128.0]
+      input_format: "RGB"
+      normalization: "minmax"  # [-1, 1] range
+
+  glintr100:
+    name: "Glintr100 (ArcFace ResNet100)"
+    type: "insightface"
+    model_name: "antelopev2"
+    embedding_dim: 512
+    input_size: [112, 112]
+    preprocessing:
+      mean: [127.5, 127.5, 127.5]
+      std: [128.0, 128.0, 128.0]
+      input_format: "RGB"
+      normalization: "minmax"
+  
+  w600k_mbf:
+    name: "w600kmbf (pure MobileFaceNet)"
+    type: "insightface"
+    model_name: "w600k_mbf"
+    embedding_dim: 512
+    input_size: [112, 112]
+    preprocessing:
+      mean: [127.5, 127.5, 127.5]
+      std: [128.0, 128.0, 128.0]
+      input_format: "RGB"
+      normalization: "minmax"
+
+
+# Detection Configuration
+detection:
+  primary:
+    name: "Apple Vision"
+    type: "apple_vision"
+    confidence_threshold: 0.5
+    max_faces: 10
+  
+  fallback:
+    name: "RetinaFace"
+    type: "retinaface"
+    confidence_threshold: 0.5
+    max_faces: 10
+    input_size: [640, 640]
+
+# Alignment Configuration
+alignment:
+  method: "five_point"
+  output_size: [112, 112]
+  landmarks:
+    left_eye: [38.2946, 51.6963]
+    right_eye: [73.5318, 51.5014]
+    nose: [56.0252, 71.7366]
+    left_mouth: [41.5493, 92.3655]
+    right_mouth: [70.7299, 92.2041]
+
+# Evaluation Configuration for iOS Deployment
+evaluation:
+  similarity_metric: "cosine"
+  top_k_values: [10, 25, 50, 100]
+  fpr_targets: [1e-3, 1e-4]
+  child_adult_evaluation: true
+  memory_profiling: true
+  deterministic: true
+  seed: 42
+
+
+
+  # Metrics to report per model
+  metrics:
+    retrieval:
+      - "precision@50"
+      - "precision@100"
+      - "recall@50"
+      - "recall@100"
+      - "mAP"
+      - "TPR@FPR=1e-3"
+      - "TPR@FPR=1e-4"
+
+    performance:
+      - "embedding_latency_ms"
+      - "end_to_end_latency_ms"
+      - "peak_memory_mb"
+      - "iphone14_estimated_ms"
+
+    quality:
+      - "child_adult_confusion_rate"
+      - "similarity_distributions"
+      - "optimal_threshold"
+      - "confidence_intervals"
+      - "small_face_performance"
+      - "side_face_performance"
+
+    deployment:
+      - "core_ml_model_size_mb"
+      - "core_ml_conversion_success"
+      - "unsupported_ops"
+      - "quantization_accuracy_delta"
+
+# Core ML Conversion Configuration
+core_ml:
+  target_models: ["buffalo_l", "buffalo_s", "buffalo_m", "w600k_mbf", "glintr100"]
+  quantization:
+    enabled: true
+    precision: "float16"
+  optimization:
+    compute_units: "cpuAndGPU"
+    minimum_deployment_target: "iOS15"
+
+# Dashboard Configuration
+dashboard:
+  title: "Face Recognition Model Bake-off"
+  default_dataset: "provided_mini_dataset"
+  results_per_page: 50
+  visualization:
+    similarity_plots: true
+    roc_curves: true
+    confusion_matrices: true
+    performance_charts: true

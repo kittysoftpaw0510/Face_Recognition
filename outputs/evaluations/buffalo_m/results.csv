@@ -1,0 +1,2 @@
+model,precision_at_10,precision_at_50,precision_at_100,mAP,avg_latency_ms,avg_inference_memory_mb
+Buffalo_M (ArcFace ResNet50),0.94,0.8106666666666666,0.48466666666666675,0.96609574042984,340.6144390808293,0.07215778374233128

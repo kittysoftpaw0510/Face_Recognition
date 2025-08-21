@@ -1,0 +1,28 @@
+# Data Cleaning Configuration
+# This file configures the data cleaning process to remove noisy images
+
+# Face Detection Parameters
+min_face_size: 80                    # Minimum face size in pixels
+max_faces_per_image: 1               # Maximum number of faces allowed per image
+confidence_threshold: 0.7            # Minimum confidence for face detection
+
+# Image Quality Parameters
+min_image_size: [100, 100]           # Minimum image dimensions [width, height]
+max_image_size: [2000, 2000]         # Maximum image dimensions [width, height]
+supported_formats: ['.jpg', '.jpeg', '.png', '.bmp', '.webp']
+
+# Person Consistency Parameters
+person_consistency_threshold: 0.6    # Similarity threshold for same person (0.0-1.0)
+max_inconsistent_ratio: 0.3          # Maximum ratio of inconsistent images allowed per person
+
+# Processing Options
+save_cleaning_report: true           # Save detailed cleaning report
+backup_original: true                # Keep original files (copy instead of move)
+verbose_logging: true                # Enable detailed logging
+
+# Advanced Parameters
+min_images_per_person: 2             # Minimum number of images required per person
+max_images_per_person: 1000          # Maximum number of images allowed per person
+face_quality_check: true             # Enable face quality assessment
+blur_detection: true                 # Detect and remove blurry images
+occlusion_detection: true            # Detect and remove heavily occluded faces

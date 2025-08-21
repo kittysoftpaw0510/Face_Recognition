@@ -1,0 +1,9 @@
+{
+  "model_name": "Buffalo_L",
+  "conversion_timestamp": "2025-08-21 20:17:28",
+  "files_created": {
+    "onnx": "outputs\\models\\onnx\\buffalo_l.onnx",
+    "coreml": "outputs\\models\\coreml\\buffalo_l.mlmodel"
+  },
+  "status": "success"
+}

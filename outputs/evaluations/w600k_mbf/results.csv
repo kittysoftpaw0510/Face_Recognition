@@ -1,0 +1,2 @@
+model,precision_at_10,precision_at_50,precision_at_100,mAP,avg_latency_ms,avg_inference_memory_mb
+w600kmbf (pure MobileFaceNet),0.9666666666666667,0.8373333333333333,0.4913333333333333,1.0,256.0680691674535,0.047503647113022116

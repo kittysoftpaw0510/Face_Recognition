@@ -1,0 +1,9 @@
+{
+  "model_name": "Buffalo_S (MobileFaceNet)",
+  "conversion_timestamp": "2025-08-21 20:17:29",
+  "files_created": {
+    "onnx": "outputs\\models\\onnx\\buffalo_s.onnx",
+    "coreml": "outputs\\models\\coreml\\buffalo_s.mlmodel"
+  },
+  "status": "success"
+}

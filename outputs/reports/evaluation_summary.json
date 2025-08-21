@@ -1,0 +1,92 @@
+{
+  "evaluation_date": "2025-08-21 20:17:22",
+  "models_evaluated": [
+    "buffalo_l",
+    "buffalo_s",
+    "buffalo_m",
+    "glintr100",
+    "w600k_mbf"
+  ],
+  "comparison_data": [
+    {
+      "Model": "Buffalo_L",
+      "mAP": 0.9982980410406417,
+      "Precision@10": 0.9666666666666667,
+      "Precision@50": 0.836,
+      "Precision@100": 0.49066666666666664,
+      "Avg Latency (ms)": 385.9597119418057,
+      "Max Latency (ms)": 1125.7638931274414,
+      "Avg Inference Memory (MB)": 0.10037238943488944,
+      "Peak Inference Memory (MB)": 54.63671875,
+      "Min Inference Memory (MB)": 0.0,
+      "Best F1": 0.9686560755689136,
+      "Best Threshold": 0.26063013076782227,
+      "TPR@FPR=1e-3": 0.9394780677401444,
+      "EER": 0.053442465093885415
+    },
+    {
+      "Model": "Buffalo_S (MobileFaceNet)",
+      "mAP": 1.0,
+      "Precision@10": 0.9666666666666667,
+      "Precision@50": 0.8373333333333333,
+      "Precision@100": 0.4913333333333333,
+      "Avg Latency (ms)": 229.1447474856927,
+      "Max Latency (ms)": 672.8827953338623,
+      "Avg Inference Memory (MB)": 0.03886094901719902,
+      "Peak Inference Memory (MB)": 18.1640625,
+      "Min Inference Memory (MB)": 0.0,
+      "Best F1": 0.9918881118881119,
+      "Best Threshold": 0.230536088347435,
+      "TPR@FPR=1e-3": 0.9844530816213215,
+      "EER": 0.01203659123736158
+    },
+    {
+      "Model": "Buffalo_M (ArcFace ResNet50)",
+      "mAP": 0.96609574042984,
+      "Precision@10": 0.94,
+      "Precision@50": 0.8106666666666666,
+      "Precision@100": 0.48466666666666675,
+      "Avg Latency (ms)": 340.6144390808293,
+      "Max Latency (ms)": 1001.9574165344238,
+      "Avg Inference Memory (MB)": 0.07215778374233128,
+      "Peak Inference Memory (MB)": 31.59375,
+      "Min Inference Memory (MB)": 0.0,
+      "Best F1": 0.9638035047400172,
+      "Best Threshold": 0.26235929131507874,
+      "TPR@FPR=1e-3": 0.9304130856667591,
+      "EER": 0.07221954742416947
+    },
+    {
+      "Model": "Glintr100 (ArcFace ResNet100)",
+      "mAP": 0.9984497176808234,
+      "Precision@10": 0.9666666666666667,
+      "Precision@50": 0.836,
+      "Precision@100": 0.49066666666666664,
+      "Avg Latency (ms)": 904.0481071800212,
+      "Max Latency (ms)": 3290.416479110718,
+      "Avg Inference Memory (MB)": 0.11452414772727272,
+      "Peak Inference Memory (MB)": 63.4296875,
+      "Min Inference Memory (MB)": 0.0,
+      "Best F1": 0.9690898683457355,
+      "Best Threshold": 0.2972143888473511,
+      "TPR@FPR=1e-3": 0.9400333148250972,
+      "EER": 0.05633124699085219
+    },
+    {
+      "Model": "w600kmbf (pure MobileFaceNet)",
+      "mAP": 1.0,
+      "Precision@10": 0.9666666666666667,
+      "Precision@50": 0.8373333333333333,
+      "Precision@100": 0.4913333333333333,
+      "Avg Latency (ms)": 256.0680691674535,
+      "Max Latency (ms)": 759.7010135650635,
+      "Avg Inference Memory (MB)": 0.047503647113022116,
+      "Peak Inference Memory (MB)": 19.39453125,
+      "Min Inference Memory (MB)": 0.0,
+      "Best F1": 0.9911925066405703,
+      "Best Threshold": 0.23350055515766144,
+      "TPR@FPR=1e-3": 0.9825097168239867,
+      "EER": 0.013962445835339432
+    }
+  ]
+}

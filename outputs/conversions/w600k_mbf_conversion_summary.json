@@ -1,0 +1,9 @@
+{
+  "model_name": "w600kmbf (pure MobileFaceNet)",
+  "conversion_timestamp": "2025-08-21 20:17:35",
+  "files_created": {
+    "onnx": "outputs\\models\\onnx\\w600k_mbf.onnx",
+    "coreml": "outputs\\models\\coreml\\w600k_mbf.mlmodel"
+  },
+  "status": "success"
+}

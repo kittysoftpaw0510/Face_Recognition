@@ -1,0 +1,9 @@
+{
+  "model_name": "Buffalo_M (ArcFace ResNet50)",
+  "conversion_timestamp": "2025-08-21 20:17:31",
+  "files_created": {
+    "onnx": "outputs\\models\\onnx\\buffalo_m.onnx",
+    "coreml": "outputs\\models\\coreml\\buffalo_m.mlmodel"
+  },
+  "status": "success"
+}

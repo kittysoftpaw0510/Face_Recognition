@@ -1,0 +1,9 @@
+{
+  "model_name": "Glintr100 (ArcFace ResNet100)",
+  "conversion_timestamp": "2025-08-21 20:17:34",
+  "files_created": {
+    "onnx": "outputs\\models\\onnx\\glintr100.onnx",
+    "coreml": "outputs\\models\\coreml\\glintr100.mlmodel"
+  },
+  "status": "success"
+}
