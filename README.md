@@ -14,6 +14,37 @@ A well-structured, easy-to-use framework for evaluating face recognition models 
 
 ## 🚀 Quick Start
 
+### Interactive Face Recognition Dashboard (NEW!)
+
+#### Quick Setup
+```bash
+# Automated setup (recommended)
+python setup_dashboard.py
+
+# Manual setup
+pip install -r requirements.txt
+mkdir -p data/seeds/person01 data/seeds/person02 data/seeds/person03 data/gallery
+
+# Add photos and launch
+python dashboard.py
+```
+
+#### Troubleshooting
+If you see "No models could be initialized":
+
+```bash
+# 1. Test model imports
+python test_models.py
+
+# 2. Install core dependencies
+pip install insightface opencv-python streamlit
+
+# 3. Test InsightFace specifically
+python -c "from insightface.app import FaceAnalysis; app = FaceAnalysis(); app.prepare(ctx_id=-1)"
+```
+
+### Traditional Batch Evaluation
+
 ```bash
 # 1. Setup (one-time)
 pip install -r requirements.txt
@@ -32,6 +63,45 @@ run.bat test
 run.bat eval data/seeds data/gallery
 run.bat dashboard
 ```
+
+## 🔍 Interactive Face Recognition Dashboard
+
+The new interactive dashboard allows you to:
+
+### 🎯 Core Features
+- **Person Selection**: Choose target person from seeds folder dropdown
+- **Model Selection**: Compare multiple face recognition models simultaneously
+- **Real-time Processing**: Extract embeddings and compute similarities on-demand
+- **Visual Results**: View top-K ranked gallery photos with similarity scores
+- **TP/FP Indicators**: Green borders for correct matches, red for incorrect matches
+- **Adjustable K**: Show top 10, 25, 50, or 100 results
+- **Model Comparison**: Switch between models to see ranking differences
+
+### 📁 Data Structure
+```
+data/
+├── seeds/           # Target person photos (2-5 each)
+│   ├── person01/    # John's photos
+│   │   ├── photo1.jpg
+│   │   ├── photo2.jpg
+│   │   └── photo3.jpg
+│   ├── person02/    # Sarah's photos
+│   │   └── ...
+│   └── person03/    # Mike's photos
+│       └── ...
+└── gallery/         # Search photos (hundreds/thousands)
+    ├── img001.jpg
+    ├── img002.jpg
+    └── ...
+```
+
+### 🎮 Example Workflow
+1. Select "John" as target person
+2. Select "buffalo_s" as model
+3. Dashboard shows top 50 gallery photos ranked by similarity to John's seed photos
+4. Visual verification: Photos 1-8 are John (green ✅ TP), photo 9 is Sarah (red ❌ FP)
+5. Switch to "buffalo_l" model to see how rankings differ
+6. Compare which model ranks correct photos highest and has fewer false positives
 
 ## 📋 Models Evaluated
 

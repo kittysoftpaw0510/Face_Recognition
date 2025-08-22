@@ -13,7 +13,6 @@ from typing import List, Dict, Tuple, Optional, Set
 from pathlib import Path
 import json
 from insightface.app import FaceAnalysis
-from deepface import DeepFace
 import logging
 
 # Set up logging

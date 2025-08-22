@@ -4,7 +4,7 @@
 # Face Detection Parameters
 min_face_size: 80                    # Minimum face size in pixels
 max_faces_per_image: 1               # Maximum number of faces allowed per image
-confidence_threshold: 0.7            # Minimum confidence for face detection
+confidence_threshold: 0.7           # Minimum confidence for face detection
 
 # Image Quality Parameters
 min_image_size: [100, 100]           # Minimum image dimensions [width, height]
